@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Periodic disks in the elliptic sawtooth map
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/outer-sawtooth-disks
+license: CC-BY-4.0
+keywords:
+- Sawtooth map
+- Piecewise rotations
+- Christoffel words
+- Euler's totient function
+- Dynamical systems
+- Piecewise isometries
+- Periodic islands
+- Outer length billiards
+- Mellin transform
+- Riemann hypothesis
+preferred-citation:
+  type: unpublished
+  title: Periodic disks in the elliptic sawtooth map
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-18'
+  year: 2026
+  doi: 10.5281/zenodo.25363353
+  url: https://doi.org/10.5281/zenodo.25363353
+  notes: Preprint deposited on Zenodo.

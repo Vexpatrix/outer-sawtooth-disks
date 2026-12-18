@@ -1,0 +1,938 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{221,234,242}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Periodic disks in the elliptic sawtooth map}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\DeclareMathOperator{\arctanh}{artanh}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Periodic disks in the elliptic sawtooth map}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{17 December 2026\\[4pt]\small\doi{10.5281/zenodo.25363353}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every elliptic parameter of the sawtooth map I give periodic
+disks covering at least $\pi/4$ of the torus. A family indexed by
+reduced fractions has an exact area sum. Its limiting fraction
+at either end of the parameter interval, using the smaller of
+two complementary angles, is $L=3\log2-\pi^2/8$. A second
+family raises the lower limit above $L+0.00035148$. Along
+sequences of angles $t$ tending to zero the first sum exceeds
+$L$ by at least $0.00262289\,t^{3/2}$ and along others falls
+short by at least as much. An upper bound for the absolute
+error of order $t^{3/2-\delta}$ for every $\delta>0$ is
+equivalent to the Riemann hypothesis. The proof uses the real
+coordinates of the centres in a different order from the one
+in which the map visits them.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Sawtooth map, piecewise rotations, Christoffel words, Euler's totient function.
+
+\section{Introduction}
+
+A disk can be periodic without a single periodic point off its
+centre. Suppose the first return to the disk is a rotation
+through an irrational number of turns. Each circle about the
+centre stays in the disk, and no point of positive radius ever
+returns to its starting position. Counting periodic points
+would assign area zero to the whole disk.
+
+Write $\langle x\rangle=x-\lfloor x+1/2\rfloor$. The sawtooth
+map on the unit torus is
+\[
+ x'=\langle x-y\rangle,\qquad y'=y+D x'\pmod1,
+ \qquad D=2+2\cos\eps,\quad 0<\eps<\pi .
+\]
+I omit the cuts. In the rotation coordinates below a periodic
+disk is an open round disk which follows one itinerary and
+returns to itself by an isometry after finitely many steps.
+It projects injectively to the torus. In the original coordinates
+these disks are ellipses, possibly split at a coordinate edge.
+Let $I(\eps)$ denote the normalized area of their union.
+
+\begin{theorem}\label{floor}
+Put $\eta=\min(\eps,\pi-\eps)$ and let $\phi$ denote Euler's
+totient, with $\phi(1)=1$. Then
+\[
+ I(\eps)\ge F(\eta)\ge\pi/4,\quad
+ F(t)=\frac\pi2\sin^2(t/2)\tan(t/2)
+ \sum_{Nt<\pi}N\phi(N)\cot^2(Nt/2).
+\]
+The second inequality is strict unless $\eps=\pi/2$. As $t$
+decreases to zero, $F(t)\to L=3\log2-\pi^2/8$.
+\end{theorem}
+
+\begin{theorem}\label{extra}
+At each end of the elliptic interval the lower limit of
+$I(\eps)$ exceeds $L+0.00035148$.
+\end{theorem}
+
+Ashwin gave numerical evidence on the closure of the iterates
+of the discontinuity line \cite{ash}. De Simoi and Dolgopyat
+reported numerical parameter ranges for short accelerating
+orbits of the sawtooth map \cite[Table 1 in the preprint, Table I
+in print]{dd}. Cheung, Goetz and Quas obtained the same constant
+$L$ for a two-piece map of the plane
+\cite[Theorem 19 in the authors' version]{cgq}. They fix the
+irrational angle $\theta$ in turns and measure the spatial
+density of points with rotational codes $p/q$ satisfying
+$p/q<\theta<(p+1)/q$.
+Here area is measured on one torus and the angle varies. The
+extra area in Theorem~\ref{extra} comes from replacing a word
+of length $N$ by one of length $9N$ with the same proportion
+of ones. For example, in the auxiliary rotation of Section~2
+the slope $2/5$ gives a cycle of five disks at $\eps=0.333$.
+At this same angle it also gives a cycle of 45.
+
+For the first family I shall sort the centres from
+left to right before asking for the radius. For the second
+I shall keep just the two ends of that sorted list and go back
+to the order of the orbit.
+
+There is another limit in which one can follow entire families
+of islands. For a piecewise rotation of the torus approaching
+a quarter-turn, Lowenstein and Vivaldi \cite[Theorem B]{lv}
+found a family of stable symmetric cycles whose islands have
+a positive limiting total area.
+
+\section{One cut}
+
+Put $S=\sin(\eps/2)$, $C=\cos(\eps/2)$, $\omega=C-iS$,
+$R=\omega^2$ and $c_1=i/(2S)$. Work in the strip
+$|\Re Z|<C/2$ modulo $c_1\Z$. Its area is $C/(2S)$.
+In this strip we can try an itinerary without first finding
+any points that follow it. Rotate through $-\eps$ and translate
+by an integer multiple of $-\omega$ to put the real coordinate
+back between the edges. Since $\Re\omega=C$, exactly one integer
+works off the cut. In formulas, set
+\[
+ P_\eps Z=RZ-m\omega,\qquad
+ m=\left\lfloor\frac{\Re(RZ)}{C}+\frac12\right\rfloor .
+\]
+Since $(R-1)c_1=\omega$, vertical translation by $c_1$ adds
+one to $m$ and translates the image by $c_1$.
+
+\begin{lemma}
+The sawtooth map is $-P_\eps$ on this quotient. The normalized
+periodic disk areas at $\eps$ and $\pi-\eps$ agree.
+\end{lemma}
+\begin{proof}
+Use the coordinate
+\begin{equation}\label{chart}
+ X(x,y)=Cx+i\left(-\frac{C^2}{S}x+\frac{y}{2S}\right).
+\end{equation}
+For $M=\left(\begin{smallmatrix}1&-1\\D&1-D\end{smallmatrix}\right)$
+one has $XM=-RX$, $X(0,1)=c_1$ and $X(1,D)=\omega+2c_1$.
+In particular $\Re(RX)/C=y-x$. The integer subtracted from
+$x-y$ is $-m$, and its contribution to the new point is
+$m(\omega+2c_1)$. Dropping the vertical period leaves
+$-RX+m\omega=-P_\eps X$.
+
+If instead one records $u=\langle x-y\rangle$
+just before adding $Du$ to the level, the imaginary part is
+$C^2u/S+y/(2S)$. The change of sign goes with the change of
+section.
+
+For $\Phi Z=\tan(\eps/2)\overline Z$ the new rounding integer
+is $-m$. Direct substitution gives
+\[
+ P_{\pi-\eps}(\Phi Z)=-\Phi(P_\eps Z)-2m\,i/(2C).
+\]
+The last term is an integer multiple of the new period.
+Multiplication of lengths by $S/C$ takes the width $C$ to
+$S$ and the period length $1/(2S)$ to $1/(2C)$. Thus a disk
+and a fundamental rectangle change area by the same factor.
+
+Finally $P_\eps$ commutes with negation off its cuts. The two
+orbits from a point differ by a sign on alternate steps, and
+the strip is symmetric about zero. Hence $P_\eps$ and
+$-P_\eps$ have the same even iterates
+and the same cuts through those iterates. A disk returning under
+one returns under the other in at most twice as many steps.
+\end{proof}
+
+For example at $\eps=\pi/2$ the square
+$|\Re Z|,|\Im Z|<1/(2\sqrt2)$ rotates into itself with integer
+zero. It fills the quotient up to the edges. Its inscribed disk
+has fraction $\pi/4$. Thus equality for $F$ is a statement
+about the particular disks counted.
+
+\section{Sorting the centres}
+
+For $0\le k<N$ and $\gcd(k,N)=1$ take the lower Christoffel word
+\[
+ a_j=\lfloor(j+1)k/N\rfloor-\lfloor jk/N\rfloor,\qquad 0\le j<N.
+\]
+The name refers to the two possible rises of the integer graph
+of $\lfloor jk/N\rfloor$. We need its cyclic ordering.
+For $N=5$, $k=2$ the word is $00101$. Give time $j$ the
+rank $jk\bmod N$. Here are the two orders, starting at zero.
+\[
+ \begin{array}{c|ccccc}
+  \text{time}&0&1&2&3&4\\
+  \text{rank}&0&2&4&1&3\\ \hline
+  \text{rank in increasing order}&0&1&2&3&4\\
+  \text{corresponding time}&0&3&1&4&2
+ \end{array}
+\]
+In the second reading, moving one place to the right advances
+time by three, modulo five. We shall see that the centres really
+do occur from left to right in this order. Hence times 0 and 2
+decide the common radius.
+
+\begin{lemma}\label{profile}
+If $N\eps<\pi$ the prescribed integers give a periodic orbit of
+$P_\eps$ with $N$ disjoint disks of radius
+\[
+ r_N=\tfrac12 S\cot(N\eps/2).
+\]
+For $N>1$ put $b=k^{-1}\bmod N$, $1\le b<N$. In rank
+$l=jk\bmod N$ the real coordinate is
+\[
+ \Re Z_j=-\tfrac12(C-w_0)+\sum_{i=1}^l w_{-ib\bmod N},\qquad
+ w_t=\frac{S\cos((t-N/2)\eps)}{\sin(N\eps/2)} .
+\]
+\end{lemma}
+\begin{proof}
+First impose the translations, ignoring the strip. After $N$
+steps the linear part is $R^N$, so
+\[
+ (1-R^N)Z_0=-\omega\sum_{j=0}^{N-1}R^{N-1-j}a_j .
+\]
+There is just one solution since $R^N\ne1$. Summing the
+one-step equations over a period and using $(R-1)c_1=\omega$
+gives mean $c_1 k/N$. For $N=1$ the word is zero, the centre
+is the origin and $r_1=C/2$.
+
+Now take $N>1$. To compare consecutive ranks put
+$\Delta_j=Z_{j+b}-Z_j$. The letter $a_j$ equals one precisely
+at ranks $N-k,\ldots,N-1$. Adding $b$ to the time increases
+the rank by one modulo $N$. Only two differences of letters
+survive. At $j=-b-1$ the rank enters this interval on adding
+$b$, and at $j=-b$ it leaves. Thus
+\[
+ \Delta_{j+1}=R\Delta_j-\omega(a_{j+b}-a_j)
+\]
+has kicks $-\omega$ and $\omega$ on consecutive steps. Start
+just after the second and iterate once around the word. This gives
+\[
+ (1-R^N)\Delta_{1-b}=\omega(1-R),\qquad
+ \Delta_0=R^{b-1}\Delta_{1-b}
+          =\frac{S e^{i(N/2-b)\eps}}{\sin(N\eps/2)} .
+\]
+Between the two exceptional steps the differences rotate by
+$R$. In particular the increment ending at rank $i>0$ is
+$\Re\Delta_{(i-1)b}=w_{-ib\bmod N}$ by taking the exponent
+modulo the $N$ steps from $1-b$. Since $N\eps<\pi$ all
+the cosines are positive. The increment at $N-i$ equals the
+one at $i$, because $w_{N-t}=w_t$ for $1\le t<N$. The gaps
+are therefore palindromic. Their sum is $C-w_0$, as summing
+the geometric progression of complex exponentials gives
+$\sum_{t=0}^{N-1}w_t=C$. The real mean is zero, so the two
+ends of this symmetric list are at $\pm(C-w_0)/2$.
+
+We can now put the strip back. Each step carries a disk about
+one centre isometrically to the disk of equal radius about the
+next. The extreme centres leave room for radius $w_0/2=r_N$,
+and every other centre leaves at least as much. Thus the
+prescribed images of every point of the open disks lie in the
+strip. This is exactly the rounding test at every step.
+
+If two disk interiors meet on the quotient, translate one in
+the plane until they meet. Their infinite integer lists must
+agree there. Translation by $m c_1$ adds $m$ to each integer.
+Taking means gives $k/N=k'/N'+m$. Both fractions lie in
+$[0,1)$, so $m=0$ and the reduced slopes coincide. This also
+covers the constant word of length one and rules out overlap
+with a disk's own nonzero translate. The list has least period
+$N$ by coprimality, so the positions agree as well.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.38,draw=accent]
+\begin{scope}[xshift=0cm]
+\draw (-0.4812126,0) rectangle (0.4812126,1.8413023);
+\node[below,black] at (0,-.04) {$\eps=0.55$};
+\clip (-0.4812126,0) rectangle (0.4812126,1.8413023);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.0000000) circle (0.4812126);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,1.8413023) circle (0.4812126);
+\filldraw[fill=accent!65,line width=.36pt] (-0.2597604,0.9206512) circle (0.2214522);
+\filldraw[fill=accent!65,line width=.36pt] (0.2597604,0.9206512) circle (0.2214522);
+\filldraw[fill=tint,line width=.36pt] (-0.3557884,0.5803057) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.6806909) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (0.3557884,0.5803057) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (-0.3557884,1.2609966) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (0.3557884,1.2609966) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (-0.0000000,1.1606114) circle (0.1254242);
+\filldraw[fill=tint,line width=.36pt] (-0.4121082,0.3806953) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (-0.1523478,0.5399558) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (0.1523478,0.5399558) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (0.4121082,0.3806953) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (-0.4121082,1.4606070) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (0.4121082,1.4606070) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (0.1523478,1.3013465) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (-0.1523478,1.3013465) circle (0.0691044);
+\filldraw[fill=tint,line width=.36pt] (-0.4542837,0.2312159) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.2664344,0.4345655) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.5097396) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.2664344,0.4345655) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.4542837,0.2312159) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.4542837,0.7409555) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.8691310) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.4542837,0.7409555) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.1878493,0.6657814) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.1878493,0.6657814) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.4542837,1.1003468) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.1878493,1.1755209) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.1878493,1.1755209) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.4542837,1.1003468) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.0000000,0.9721713) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.4542837,1.6100864) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.4542837,1.6100864) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (0.2664344,1.4067368) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.0000000,1.3315627) circle (0.0269289);
+\filldraw[fill=tint,line width=.36pt] (-0.2664344,1.4067368) circle (0.0269289);
+\end{scope}
+\begin{scope}[xshift=1.3cm]
+\draw (-0.4661637,0) rectangle (0.4661637,1.3826844);
+\node[below,black] at (0,-.04) {$\eps=0.74$};
+\clip (-0.4661637,0) rectangle (0.4661637,1.3826844);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.0000000) circle (0.4661637);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,1.3826844) circle (0.4661637);
+\filldraw[fill=accent!65,line width=.36pt] (-0.2681462,0.6913422) circle (0.1980175);
+\filldraw[fill=accent!65,line width=.36pt] (0.2681462,0.6913422) circle (0.1980175);
+\filldraw[fill=tint,line width=.36pt] (-0.3764033,0.4122305) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.5582234) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (0.3764033,0.4122305) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (-0.3764033,0.9704539) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (0.3764033,0.9704539) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (-0.0000000,0.8244609) circle (0.0897604);
+\filldraw[fill=tint,line width=.36pt] (-0.4497017,0.2232504) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (-0.1815556,0.4680918) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (0.1815556,0.4680918) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (0.4497017,0.2232504) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (-0.4497017,1.1594340) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (0.4497017,1.1594340) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (0.1815556,0.9145925) circle (0.0164619);
+\filldraw[fill=tint,line width=.36pt] (-0.1815556,0.9145925) circle (0.0164619);
+\end{scope}
+\begin{scope}[xshift=2.6cm]
+\draw (-0.4288543,0) rectangle (0.4288543,0.9725053);
+\node[below,black] at (0,-.04) {$\eps=1.08$};
+\clip (-0.4288543,0) rectangle (0.4288543,0.9725053);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.0000000) circle (0.4288543);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.9725053) circle (0.4288543);
+\filldraw[fill=accent!65,line width=.36pt] (-0.2914743,0.4862527) circle (0.1373801);
+\filldraw[fill=accent!65,line width=.36pt] (0.2914743,0.4862527) circle (0.1373801);
+\end{scope}
+\begin{scope}[xshift=3.9000000000000004cm]
+\draw (-0.3856230,0) rectangle (0.3856230,0.7855001);
+\node[below,black] at (0,-.04) {$\eps=1.38$};
+\clip (-0.3856230,0) rectangle (0.3856230,0.7855001);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.0000000) circle (0.3856230);
+\filldraw[fill=tint,line width=.36pt] (0.0000000,0.7855001) circle (0.3856230);
+\filldraw[fill=accent!65,line width=.36pt] (-0.3241508,0.3927500) circle (0.0614722);
+\filldraw[fill=accent!65,line width=.36pt] (0.3241508,0.3927500) circle (0.0614722);
+\end{scope}
+\end{tikzpicture}
+\caption{One vertical period of the strip at four angles in
+radians. The two darker disks have denominator 2. The two
+half disks at the top and bottom form the disk at the origin.}
+\end{figure}
+
+There are $\phi(N)$ words of length $N$ in the construction.
+The slope determines the order of the gaps. It drops out of
+the radius. Thus all words of the same length contribute
+equally, and after division by the area of one period their
+combined contribution is
+\[
+ \phi(N)\frac{N\pi r_N^2}{C/(2S)}
+ =\frac{\pi}{2}S^2\tan(\eps/2)\,N\phi(N)\cot^2(N\eps/2).
+\]
+Summing gives $F(\eps)$ exactly. The cutoff is sufficient for
+this family. Changes of sign among the real increments beyond it
+would not by themselves exclude a longer word.
+
+\section{The uniform lower bound}
+
+Extend $f(x)=x^2\cot^2(x/2)$ by $f(0)=4$ and by zero for
+$x\ge\pi$. It decreases on $[0,\pi]$, by $\sin x\le x$.
+Set
+\[
+ A(t)=\sum_{N\ge1}\frac{\phi(N)}N f(Nt),\qquad
+ p(t)=\frac{8\sin^2(t/2)\tan(t/2)}{t^3}.
+\]
+Then $F(t)=(\pi/16)t p(t) A(t)$ and $p(t)=1+t^4/240+O(t^6)$.
+The form of this sum separates the arithmetic weight from a
+single decreasing function. To estimate the sum of the weights,
+insert $\phi(N)/N=\sum_{d\mid N}\mu(d)/d$, where $\mu$ is the
+M\"obius function. For fixed $d$ there are $\lfloor x/d\rfloor$
+multiples up to $x$. Hence
+\[
+ \left|\sum_{N\le x}\frac{\phi(N)}N-\frac{6x}{\pi^2}\right|
+ \le3+\log x\quad(x\ge1)
+\]
+by bounding the floor errors by $\sum_{d\le x}1/d$ and
+the tail by $x\sum_{d>x}d^{-2}$. Two integrations by parts
+and the double-angle formula for the integral of $\log\sin$
+give
+\[
+ J=\int_0^\pi f(x)\,\dd x
+  =-8\int_0^\pi\log\sin(x/2)\,\dd x-\pi^3/3
+  =8\pi\log2-\pi^3/3 .
+\]
+For small $t$ we need a bound on the error. Write
+$U(x)=\sum_{N\le x}\phi(N)/N$. Since $f(\pi)=0$, partial
+summation gives
+\[
+ t A(t)=\int_t^\pi t U(x/t)(-f'(x))\,\dd x .
+\]
+Replacing $tU(x/t)$ by $6x/\pi^2$ costs at most
+$4t(3+\log(\pi/t))$, since the total decrease of $f$ is four.
+The omitted integral of $x(-f'(x))$ below $t$ is at most $4t$.
+Over the full interval the integral is $J$. This proves the
+limit $(\pi/16)(6/\pi^2)J=L$. For $0<t\le0.005$ use also
+$\sin(t/2)\ge(t/2)(1-t^2/24)$ and $\tan(t/2)\ge t/2$ to get
+\[
+ F(t)\ge\frac\pi{16}(1-t^2/24)^2
+ \left\{\frac6{\pi^2}(J-4t)-4t(3+\log(\pi/t))\right\}>0.80626.
+\]
+The last expression decreases up to the stated endpoint.
+
+For $0.005\le l\le t\le u\le1.0472$, evaluate the prefactor
+of $F$ at $l$ and its sum at $u$. The prefactor increases,
+and each summand decreases up to the angle where it disappears
+with value zero. Keeping only those terms present throughout
+the interval therefore gives a lower bound. Directed bisection
+accepts 312 intervals with this bound above $0.78578>\pi/4$.
+Since $1.0472>\pi/3$, it remains to consider $[\pi/3,\pi/2]$,
+where only the first two terms can contribute.
+With $c=\cos t$, $s=\sin t$ the difference is
+\[
+ F(t)-\frac\pi4=
+ \frac{\pi c^2(1-c)\{2-2c+s(1-3c)\}}{4s^3(1+s)}.
+\]
+The braces are at least $1-1/2$ since $0\le c\le1/2$.
+This proves Theorem~\ref{floor}.
+
+\section{A longer word with the same slope}
+
+Take $N\ge2$ with $N\eps<\pi$ and let $b$ be the inverse
+of $k$ modulo $N$ as in Lemma~\ref{profile}. Split the word after $b$ letters
+as $AB$ and put $d=N-b$. This cuts the orbit just as it reaches
+rank one. In particular $bk$ leaves remainder one on division
+by $N$. The two pieces contain $(bk-1)/N$ and $(dk+1)/N$ ones,
+respectively, and their length and count vectors have determinant
+one.
+For $00101$ the split is $001\,|\,01$. I use the same order
+of blocks at every slope,
+\begin{equation}\label{word}
+ \mathtt{AABAABABABBABBABAB}.
+\end{equation}
+There are nine copies of each block. Thus the new word has
+$9k$ ones in $9N$ places. Nine copies of $AB$ would do just
+as well by that test, and would give no new disks at all.
+There are two questions. Does the new order keep the orbit
+inside the strip? Does the orbit really need all $9N$ steps?
+
+\subsection{Offsets at the starts of blocks}
+
+Put $s=N\eps$, $\alpha=b/N$, $\beta=s\alpha$ and
+$\gamma=s(1-\alpha)$. The reference point for $A$ is $Z_0$
+and for $B$ it is $Z_b$. Measure offsets $e_j$ from the
+appropriate reference point in units of $S$. The difference
+of the references in these units is
+\[
+ V=\frac{e^{i(\gamma-\beta)/2}}{\sin(s/2)}
+\]
+by Lemma~\ref{profile}. Write $L_j$ for block $j$ in
+\eqref{word}, with cyclic indices, and
+$\theta_A=\beta$, $\theta_B=\gamma$. Then
+\begin{equation}\label{offset}
+ e_{j+1}=e^{-i\theta_{L_j}}e_j+\sigma_j V,\qquad
+ \sigma_j=\begin{cases}1&L_jL_{j+1}=AA,\\
+ -1&L_jL_{j+1}=BB,\\0&\text{otherwise}.\end{cases}
+\end{equation}
+Indeed the original $A$ ends at the reference for $B$ and
+conversely. If an $A$ is followed by another $A$, the first
+block delivers the point to a neighbourhood of $Z_b$ and the
+next measures its displacement from $Z_0$. The change of origin
+adds $V$. Repeating $B$ subtracts $V$. Alternation costs nothing.
+
+Over a circuit the linear part rotates by $-9(\beta+\gamma)=-9s$.
+Add the previous 18 translations, rotating each through the
+blocks which follow it up to the chosen start. Divide the sum
+by $1-e^{-9is}$ to obtain the periodic offset there. This
+requires just 18 offsets for every denominator. We leave out
+cells meeting a pole when estimating area.
+
+Put
+\[
+ r_0=\tfrac12\cot(s/2),\qquad
+ m_2=r_0+\frac{\cos((\beta-\gamma)/2)}{\sin(s/2)} .
+\]
+In units of $S$ the left margin at rank zero is $r_0$. At
+rank one it is $r_0+w_d/S=m_2$, and it increases thereafter.
+Read the same statement backwards from the right edge. Even
+at either extreme the distance to the \emph{opposite} edge is
+\[
+ C/S-r_0=r_0+\sum_{t=1}^{N-1}w_t/S\ge m_2 .
+\]
+Thus just two distances need individual attention. They occur
+at times 0 and $d$, since $dk\equiv-1\bmod N$.
+
+Inside block $j$ the offset rotates without changing length.
+For every other distance we can therefore use the common bound
+$m_2-\max_j|e_j|$. Let $G$ be the minimum of this number and
+the applicable entries in the last column below.
+\[
+\begin{array}{lll}
+\toprule
+\text{Block}&\text{Position tested}&\text{Margin in units of }S\\
+\midrule
+ A&0&r_0+\Re e_j\\
+ A,\ d<b&d&r_0-\Re(e^{-i\gamma} e_j)\\
+ B,\ d\ge b&d&r_0-\Re(e^{-i(\gamma-\beta)} e_j)\\
+\bottomrule
+\end{array}
+\]
+The distinction between the last two rows is the time already
+spent in the current block. If $d<b$, the orbit has made $d$
+steps in $A$. Otherwise it has made $d-b$ steps in $B$. These
+give angles $\gamma$ and $\gamma-\beta$, respectively. Thus
+$G>0$ gives a periodic orbit with common radius $SG$.
+
+\begin{proposition}\label{sat}
+For $1.63\le s\le1.70$ and $0.4\le\alpha\le0.6$ these
+expanded words have radius greater than $0.0056 S$. Their
+period in the plane is $9N$.
+\end{proposition}
+\begin{proof}
+The cyclic sum in \eqref{offset} uses terms
+$\sigma_j\exp(-is(n_B+(n_A-n_B)\alpha))$ times the common
+factor $V/(1-e^{-9is})$, where $n_A,n_B$ count intervening
+blocks. Evaluate on rational boxes, bisecting the longer side
+until $G>0.0056$ by directed arithmetic. The two initial
+boxes meet at $\alpha=1/2$. The calculation takes 3143
+accepted boxes. At equality coprimality forces $b=d=1$.
+The right extreme then starts $B$, and the third row applies.
+The left box includes this endpoint. On the closed right box we
+bound the continuation of the second row and use its conclusion
+only for $\alpha>1/2$.
+
+For the example $001\,|\,01$ we have $b=3$, $d=2$ and
+$\alpha=3/5$. At $\eps=0.333$ this gives $s=1.665$. Both
+extreme positions occur in $A$. It is the second row of the
+table that checks the right margin here.
+
+For the period, we must rule out repetitions of the binary
+word even when a proposed repetition cuts through a block.
+For this purpose $A,B$ form a basis of the free group on the
+letters 0 and 1. To see this, take neighbouring
+fractions $p/b<q/d$ with $bq-dp=1$. Their two floor words
+concatenate to the floor word of the mediant. Up to $b$
+the change in the real height from the first line is
+$j/(b(b+d))<1/b$. After $b$ the height is above the second
+line translated by $(b,p)$ by $(d-j)/(d(b+d))$ at time $b+j$.
+Neither changes the floor. Starting from $0/1,1/1$, each
+mediant step replaces one of the two words by their product.
+It preserves a free basis, since the replaced word is recovered
+by multiplication by the inverse of the other. All neighbouring
+pairs here arise in this way by subtracting the shorter vector
+from the longer, the Euclidean algorithm. The determinant and
+$bk\equiv1\bmod N$ select precisely the split used above.
+
+A proper repetition of the 18 letters in \eqref{word} would
+have period dividing 6 or 9. Numbering from one, letters 2
+and 8 differ, as do letters 1 and 10. A positive word that is
+a proper power in a free group is a repetition. Indeed the
+root must already be cyclically reduced, since a nonempty
+conjugating prefix would survive at both ends of the power.
+An automorphism
+preserves proper powers in both directions. Hence the expanded
+word is primitive. A shorter orbit would repeat its integers.
+\end{proof}
+
+\subsection{The extra area}
+
+The fraction of ones is still $k/N$. Distinct reduced slopes
+distinguish the expanded cycles, and at that slope the least
+period $9N$ separates them from the original cycle. The
+integer-list argument of Lemma~\ref{profile} therefore applies
+to their union.
+
+When does a disk first return on the torus? Its centre must
+return modulo $c_1\Z$. For an even return under $-P_\eps$
+the word must therefore come back up to an integer added to
+every letter. Its mean forces that
+integer to be zero. For an odd return the word must come back
+to its negative up to such an integer. Taking means now gives
+$2k/N\in\Z$. Apart from the fixed origin this leaves just
+$1/2$. There the word $01$ goes to its complement in one
+shift and \eqref{word}, with $A=0,B=1$, in nine shifts.
+The complemented orbit is the negative orbit translated by
+$c_1$, by uniqueness of the prescribed periodic solution.
+No shorter shift works, since doubling it would give a period
+of the original list. The radii are unchanged, so the two
+plane periods 2 and 18 become 1 and 9. In the example
+$2/5$ at $\eps=0.333$ the periods 5 and 45 become 10 and 90.
+We count disk positions, so neither change affects the sum.
+
+A single slope contributes very little area as $\eps$ decreases.
+The count of slopes is essential. On a fixed parameter box
+with positive lower bound $g$ for $G$, sum
+\[
+ \frac{9N\pi S^2 g^2}{C/(2S)}
+\]
+over primitive pairs $(N,b)$. Each such pair determines one
+$k$ by modular inversion. Since $N=s/\eps$ and
+$S\sim\eps/2$, the summand is
+$(9\pi/4)\eps^2 s g^2(1+O(\eps^2))$. The factor $\eps^2$
+is the mesh area in $(\eps N,\eps b)$. Passing to
+$(\eps N,\eps b)=(s,s\alpha)$ supplies one more factor $s$.
+
+The primitive lattice density is $6/\pi^2$ by M\"obius inversion. Indeed
+for a fixed divisor $j$ the rescaled sum tends to the ordinary
+integral divided by $j^2$, and the tail is bounded by a constant
+times $\sum_{j>J}j^{-2}$ since both coordinates are positive
+and bounded. Using $S\sim\eps/2$, the limiting contribution is
+\begin{equation}\label{mass}
+ \frac{27}{2\pi}\iint_{\rm box}s^2 g^2\,\dd s\,\dd\alpha .
+\end{equation}
+Take disjoint interiors, assigning shared edges once. The
+closed rectangle $[1.35,1.90]\times[0.2,0.8]$ is divided into
+$440\times440$ equal cells. Assign $\alpha=1/2$ to the cells
+on the left, as in the proof of Proposition~\ref{sat}.
+On 25641 cells the lower endpoint
+for $G$ is positive. Use that endpoint in \eqref{mass} and
+zero elsewhere. In particular a cell whose denominator in the
+offset calculation may vanish contributes zero. Integrate
+$s^2$ exactly on each interval $[l,r]$ as $(r^3-l^3)/3$.
+The sum exceeds $0.00035148$ by directed arithmetic. Together
+with Theorem~\ref{floor} and the
+complementary-angle similarity this proves Theorem~\ref{extra}.
+
+There is also an exact local version of \eqref{mass}. On a
+compact rectangle inside $0<s<\pi$, $0<\alpha<1$, away from
+$9s\in2\pi\Z$, replace $g$ by the positive part of the least
+actual signed margin in units of $S$. This margin has a
+piecewise continuous description independent of $N$ for all
+large denominators. Indeed all offsets are uniformly bounded
+and each extra rank away from either extreme adds at least
+$\cot(s/2)$ in base margin. Only a fixed number of ranks at
+either end can decide the minimum. Rank $j$ is visited at time
+fraction $\{j\alpha\}$, also for negative $j$ counted from the
+top, with the block decided by comparison to $\alpha$. The
+profile and the corresponding rotated offset give finitely
+many continuous formulas between rational division points.
+Thus the same primitive Riemann sum gives the integral of the
+squared positive margin. The numerical lower bound above needs
+only the two extreme ranks.
+
+\section{The error in the first area sum}
+
+The next calculation concerns $F$ alone. The extra area in
+Theorem~\ref{extra} does not go to zero with this error.
+
+\begin{theorem}\label{mellin}
+For some $c>0$,
+\[
+ F(t)-L=O\left(t\exp(-c\sqrt{\log(1/t)})\right).
+\]
+The estimates $F(t)-L=O_\delta(t^{3/2-\delta})$ for all
+$\delta>0$ are equivalent to the Riemann hypothesis. In either
+sign one has
+\[
+ \limsup_{t\downarrow0}\frac{\pm(F(t)-L)}{t^{3/2}}>0.00262289 .
+\]
+\end{theorem}
+
+There are two separate uses of the zeros of $\zeta$ here.
+For an upper bound we need a region free of poles of the
+transform. For oscillation a single pole will do, provided the
+factor coming from the geometry does not vanish there.
+
+\subsection{The kernel}
+
+For $\Re w>1$ the Mellin transform of $A$ is
+\[
+ Q(w)=\frac{\zeta(w)}{\zeta(w+1)}\widehat f(w),\qquad
+ \widehat f(w)=\int_0^\pi x^{w-1}f(x)\,\dd x .
+\]
+Indeed the change of variable $x=Nt$ in the $N$th integral
+contributes $N^{-w}$. The remaining series is
+\[
+ \sum_{N\ge1}\frac{\phi(N)}{N^{w+1}}
+ =\sum_{d\ge1}\frac{\mu(d)}{d^{w+1}}\sum_{m\ge1}m^{-w},
+\]
+with absolute convergence in this half-plane.
+For comparison, Das, Lang, Wan and Xu \cite[\S1]{dlwx}
+weight $\phi(n)$ by powers of $\log(x/n)$ for $n\le x$.
+Here the geometry supplies both the factor $1/n$ and the
+cotangent weight. Two features of the kernel will matter.
+Its double zero at $\pi$ gives vertical decay. The first
+nonzero boundary term also gives a lower bound on the kernel
+at large imaginary parts.
+Put $u=x\cot(x/2)$. The partial fraction expansion of the
+cotangent gives
+\begin{equation}\label{power}
+ u=2-4\sum_{j\ge1}\zeta(2j)(x/(2\pi))^{2j}.
+\end{equation}
+Thus the first four derivatives of $u$ have maximum modulus
+at $\pi$ on this interval, with values there
+$-\pi/2,-1,-\pi/4,-1$. Since $0\le u\le2$, the product rule
+gives $|f^{(4)}|\le10+\pi^2$, $f''(\pi)=\pi^2/2$ and
+$f'''(\pi)=3\pi$ from the left. Four integrations by parts
+give, by continuation to $\Re w>-4$,
+\[
+ w(w+1)(w+2)\widehat f(w)=
+ \frac{\pi^{w+4}}2-\frac{3\pi^{w+4}}{w+3}
+ +\frac1{w+3}\int_0^\pi x^{w+3} f^{(4)}(x)\,\dd x .
+\]
+Consequently $\widehat f(\sigma+iv)=O(|v|^{-3})$ on closed
+vertical substrips at large height. For $-1\le\sigma\le0$
+the last two terms together have modulus at most
+\[
+ \frac{\pi^{\sigma+4}}{|w+3|}
+ \left(3+\frac{10+\pi^2}{\sigma+4}\right).
+\]
+This is less than the first term in modulus for $|v|\ge19.25$.
+Thus no zero of the kernel at those heights cancels a pole
+from the denominator. At zero the pole of the kernel cancels
+against $1/\zeta(w+1)$, and at $-2$ it cancels against
+$\zeta(w)$. These are the only real kernel poles in $\Re w>-3$
+by \eqref{power}.
+
+\subsection{Moving the line}
+
+On each compact subinterval of $t>0$ only finitely many
+summands of $A(t)$ can occur. At $Nt=\pi$ a term leaves with
+both value and first derivative zero. Hence $A$ is $C^1$
+on $(0,\infty)$. Since $Q(2+iv)=O(|v|^{-3})$ at infinity,
+Mellin inversion holds pointwise and absolutely on $\Re w=2$.
+The pole at $w=1$ contributes $B/t$, where $B=6J/\pi^2$.
+
+We first estimate what is left without assuming the Riemann
+hypothesis. Move the line to
+$\sigma=-b/\log(3+|v|)$ with $b>0$ sufficiently small.
+The classical zero-free region and reciprocal bound give
+$1/\zeta(1+w)\ll\log(3+|v|)$ there
+\cite[\S\S3.10--3.11, in particular (3.11.8)]{tit}. The functional equation and the usual
+strip bound give $\zeta(w)\ll(3+|v|)^{1/2-\sigma}
+\log(3+|v|)$ on this curve. On a horizontal side at height
+$\pm T$ the reciprocal bound holds up to the original line
+and $\zeta(w)\ll T^{1/2}\log T$. The kernel contributes
+$O(T^{-3})$, so for fixed $t$ both horizontal integrals tend
+to zero. Write $X=\log(1/t)$ and split the new integral at
+$\log(3+|v|)=\sqrt{bX}$. Below the split the factor
+$t^{-\sigma}$ is at most $\exp(-\sqrt{bX})$. The other factors
+together are $O((1+|v|)^{-5/2+o(1)})$, which is integrable.
+Above the split use $t^{-\sigma}\le1$ and integrate this tail.
+Both contributions are $O(\exp(-c\sqrt X))$ for some $c>0$.
+Multiplication by $(\pi/16)t p(t)$ gives the first estimate,
+since $(\pi/16)B=L$ and $p(t)-1=O(t^4)$.
+
+Under the Riemann hypothesis shift instead to
+$\sigma=-1/2+\delta$, $0<\delta<1/2$. There
+$1/\zeta(1+w)\ll_\delta(1+|v|)^\delta$
+\cite[\S14.2, (14.2.6)]{tit}. Since $\Re(1-w)=3/2-\delta>1$,
+the functional equation and Stirling's formula give
+$\zeta(w)\ll_\delta(1+|v|)^{1-\delta}$. On the horizontal
+sides the reciprocal costs $O_\delta(T^\delta)$ and the strip
+bound for the numerator is $O_\delta(T^{1-\delta}\log T)$.
+Thus $Q(w)=O_\delta(T^{-2}\log T)$ there. The product on the
+new vertical line is integrable. Its integral
+is $O_\delta(t^{1/2-\delta})$ before multiplication by
+$(\pi/16)t p(t)$, giving the required bound.
+
+Conversely, suppose the stated estimates for $F-L$ hold.
+Solving the area formula for $A$ gives
+\[
+ A(t)-B/t=\frac{16(F(t)-L)}{\pi t p(t)}
+          +\frac{B}{t}\left(\frac1{p(t)}-1\right)
+        =O_\delta(t^{1/2-\delta}).
+\]
+For each $w$ with $\Re w>-1/2$ we can choose
+$0<\delta<\Re w+1/2$. Thus the integral on the left below
+converges absolutely and locally uniformly there. Initially for
+$\Re w>1$ we have
+\[
+ \int_0^1 (A(t)-B/t)t^{w-1}\,\dd t
+ =Q(w)-\frac B{w-1}-\int_1^\pi A(t)t^{w-1}\,\dd t
+\]
+The integral over $[1,\pi]$ is entire. The identity therefore
+continues $Q(w)-B/(w-1)$ holomorphically to $\Re w>-1/2$.
+Any nontrivial zero $\rho$
+strictly to the right of the critical line would have
+$|\Im\rho|>19.25$ by \cite[Theorem 1]{pt}. At $w=\rho-1$ the numerator
+zeta has no zero by the functional equation and the kernel
+has none by the preceding estimate. This contradicts
+holomorphy. By symmetry every nontrivial zero must therefore
+lie on the critical line.
+
+\subsection{Even denominators}
+
+Let $F_{\rm e}$ denote the part of $F$ with even $N$.
+For $\Re w>1$ the factor at 2 in the Dirichlet series
+for $\phi(N)/N$ is $(1-2^{-w-1})/(1-2^{-w})$.
+Indeed $\phi(2^j)/2^j=1/2$ for every $j\ge1$. Keeping
+the even denominators removes the constant term of this local
+factor. Dividing what remains by the original factor gives
+\[
+ 1-\frac{1-2^{-w}}{1-2^{-w-1}}=\frac{1}{2^{w+1}-1}.
+\]
+This multiplier of $Q(w)$ is
+bounded on each of the contours just used and equals $1/3$
+at $w=1$. Thus $F_{\rm e}-L/3$ satisfies the same unconditional
+upper estimate as $F-L$ and, under the Riemann hypothesis,
+is $O_\delta(t^{3/2-\delta})$. Subtraction gives the corresponding
+estimates about $2L/3$ for odd denominators.
+
+The new factor has a real pole at $w=-1$. Subtracting $4/x$
+from $\int_x^\pi\cot^2(u/2)\,\dd u$ and letting $x$ decrease to
+zero gives $\widehat f(-1)=-\pi$. Since
+$\zeta(-1)/\zeta(0)=1/6$, the residue of the even integrand,
+including $(\pi/16)t p(t)t^{-w}$, is
+$-\pi^2 t^2 p(t)/(96\log 2)$. This is a residue calculation.
+Moving the contour that far would also cross the poles arising
+from zeta zeros and encounter the other poles of the new factor.
+
+\subsection{Both signs}
+
+Let $\rho_1=1/2+i\gamma_1$ be the first zero in the upper
+half-plane. The residue of $Q$ at $w_1=\rho_1-1$ is
+\[
+ r=\frac{\zeta(w_1)\widehat f(w_1)}{\zeta'(\rho_1)},\qquad
+ 0.00262289<\frac{\pi}{16}|r|<0.00262290 .
+\]
+I use \texttt{acb.zeta\_zero(1)} in python-flint for $\rho_1$
+and the linear term of $\zeta(\rho_1+z)$ for its derivative.
+To enclose the transform, square \eqref{power} in powers of $(x/\pi)^2$
+and divide coefficient $j$ by $w_1+2j$ before multiplying the
+sum by $\pi^{w_1}$. The coefficients have modulus at most
+$64(j+1)4^{-j}$ by convolution. Past $j=140$ the discarded
+sum before multiplication is bounded by $256/4^{140}$ since
+$|w_1+2j|>j$. The directed computation encloses the zero and
+excludes zero from the derivative and the transform. Thus
+$\zeta'(\rho_1)\ne0$ and $Q$ has a simple pole at $w_1$.
+The corresponding real point $-1/2$ is regular. Indeed
+$\zeta(1/2)\ne0$ and the kernel has poles only at nonpositive
+even integers by its power series.
+
+Suppose for either sign that
+$\pm(A(t)-B/t)+c\sqrt t\ge0$ for all sufficiently small $t$,
+where $0<c<|r|$. Restrict the Mellin integral to $(0,\delta]$
+with $0<\delta<1$ so small that this inequality holds throughout.
+Call the resulting transform $M(w)$. Discarding the integral
+from $\delta$ to 1 changes the continuation by an entire
+function. The added term contributes
+$c\delta^{w+1/2}/(w+1/2)$. Thus $M$ is regular on the real
+line to the right of $-1/2$, since $\zeta$ has no real zero in
+$(0,1)$ and the pole at 1 has been subtracted.
+
+We need convergence of the integral there, as well as continuation.
+This is where the choice of sign enters. If the integral had a
+finite real abscissa of convergence $\sigma_0>-1/2$, take a
+real $\sigma$ just to its right. Regularity at $\sigma_0$
+gives a Taylor disk about $\sigma$ extending to the left of
+$\sigma_0$. In the integral, shifting from $\sigma$ to $\sigma-h$
+amounts to multiplying by
+\[
+ t^{-h}=\sum_{j\ge0}\frac{h^j\log^j(1/t)}{j!}.
+\]
+All terms are nonnegative for $h\ge0$. The integrated
+coefficients are the Taylor coefficients in $h$, by absolute
+convergence near $\sigma$. Monotone convergence would therefore
+give a convergent integral past $\sigma_0$, a contradiction.
+
+Now $\Re w_1=-1/2$. The factors $t^{w_1+\xi-1}$ and
+$t^{-1/2+\xi-1}$ have the same modulus for $\xi>0$.
+Positivity of the chosen integrand before multiplication by
+this factor gives
+\[
+ \xi |M(w_1+\xi)|\le \xi M(-1/2+\xi).
+\]
+As $\xi$ decreases to zero, the simple pole on the left gives
+$|r|$ and only the added term on the right contributes, giving
+$c$. This contradicts $c<|r|$. Applying the argument to both
+signs and using $p(t)=1+O(t^4)$ gives the two bounds in
+Theorem~\ref{mellin}. Each new summand enters with value zero,
+so $F$ is continuous. In particular $F(t)-L$ also vanishes
+arbitrarily close to zero.
+
+\section{Checks and a finite comparison}
+
+Run \texttt{python -B verify.py} in the ancillary directory with
+python-flint and SymPy. The arithmetic for the inequalities
+uses 192-bit balls. The program checks both rotation coordinates,
+686 individual profiles, the uniform bound, the parity factor and both residue calculations,
+the block inequalities and the area sum. As a separate check
+it expands 67 words with $2\le N\le32$ at $s=1.665$ and
+compares the direct margins with the block bound. The finite
+word checks are independent of the uniform estimates.
+
+For comparison I iterated 131072 initial points at each of
+three angles for $10^7$ steps in double precision. In coordinates
+$x=\Re Z/C$, $y=2S\Im Z$ the update for $P_\eps$ is
+\[
+ x'=\langle x\cos\eps+y\rangle,\qquad
+ y'=y-(1-\cos\eps)(x+x')\pmod1 .
+\]
+The same uniform sample in $[-1/2,1/2)\times[0,1)$ was used at
+each angle. The percentages staying more than $10^{-5}S$ from
+both vertical edges were
+\[
+\begin{array}{lrrr}
+\toprule
+\eps&0.05&0.10&\arccos(3/4)\\
+\midrule
+\text{Surviving starts (\%)}&88.371&88.187&88.575\\
+\bottomrule
+\end{array}
+\]
+The optional command is
+\texttt{python -B census.py --gpu --count 131072 --steps 10000000}
+with NumPy and CuPy. A point may miss the cut for ten million
+steps and come close on the next one. The limiting area outside
+all periodic islands remains open.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{99}
+\bibitem{ash} P. Ashwin, Elliptic behaviour in the sawtooth standard map, \emph{Phys. Lett. A} \textbf{232} (1997), 409--416. \doi{10.1016/S0375-9601(97)00455-6}.
+\bibitem{dd} J. De Simoi and D. Dolgopyat, Dynamics of some piecewise smooth Fermi--Ulam models, \emph{Chaos} \textbf{22} (2012), 026124. \doi{10.1063/1.3695379}. Numbering as in \arxiv{1112.2400v1}.
+\bibitem{cgq} Y. Cheung, A. Goetz and A. Quas, Piecewise isometries, uniform distribution and $3\log 2-\pi^2/8$, \emph{Ergodic Theory Dynam. Systems} \textbf{32} (2012), 1862--1888. \doi{10.1017/S0143385711000812}. \href{https://web.uvic.ca/~aquas/papers/paper38.pdf}{Authors' version}.
+\bibitem{lv} J. H. Lowenstein and F. Vivaldi, Approach to a rational rotation number in a piecewise isometric system, \emph{Nonlinearity} \textbf{23} (2010), 2677--2721. \doi{10.1088/0951-7715/23/10/017}. Numbering as in \arxiv{0909.3458v1}.
+\bibitem{dlwx} S. Das, H. Lang, H. Wan and N. Xu, The distribution of error terms of smoothed summatory totient functions, \emph{Proc. Amer. Math. Soc.} \textbf{154} (2026), 4531--4546. \doi{10.1090/proc/16680}. See also \arxiv{2207.07722v1}.
+\bibitem{tit} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+\bibitem{pt} D. Platt and T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. London Math. Soc.} \textbf{53} (2021), 792--797. \doi{10.1112/blms.12460}. See also \arxiv{2004.09765v1}.
+\end{thebibliography}
+\end{document}
